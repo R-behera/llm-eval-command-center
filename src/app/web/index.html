@@ -1,0 +1,95 @@
+
+        <!doctype html>
+        <html lang="en">
+        <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <title>LLM Eval Command Center</title>
+          <link rel="stylesheet" href="./styles.css">
+        </head>
+        <body class="surface-sand">
+          <div class="page layout-rail eyebrow-outline headline-normal modules-2 hero-align-split">
+            <section class="hero">
+              <div class="panel hero-copy">
+                <span class="eyebrow" data-health>Workflow Copilot</span>
+                <h1 id="project-title">LLM Eval Command Center</h1>
+                <p id="project-summary" class="lead">Ship an evaluation command center that tracks benchmark runs, regressions, and quality summaries across model candidates.</p>
+                <ul id="project-tags" class="tag-list">
+                  <li>evaluation</li><li>benchmarks</li><li>llm</li><li>quality</li>
+                </ul>
+              </div>
+              <div class="panel hero-side">
+                <div class="metric-grid">
+                  <article class='card'><span>Resolution Rate</span><strong>68%</strong><em>+5.8%</em></article>
+<article class='card'><span>Answer Quality</span><strong>93%</strong><em>+2.2%</em></article>
+<article class='card'><span>Ops Time Saved</span><strong>15h</strong><em>+3h</em></article>
+                </div>
+                <div class="mini-grid">
+                  <article class='mini-card'><span>Project Type</span><strong>LLM</strong></article><article class='mini-card'><span>Domain</span><strong>Model Evaluation</strong></article><article class='mini-card'><span>Application</span><strong>Workflow Copilot</strong></article><article class='mini-card'><span>Deployment</span><strong>Docker + CI</strong></article>
+                </div>
+              </div>
+            </section>
+            <section class="app-grid">
+              <article class="panel module js-module span-normal">
+          <div class="module-header">
+            <span>Workflow 01</span>
+            <h2>Routing Simulator</h2>
+            <p>Preview how a request gets prioritized or routed through the workflow.</p>
+          </div>
+          <textarea class="js-input">{
+  &quot;features&quot;: {
+    &quot;query&quot;: &quot;Summarize the highest priority risk and recommended next step.&quot;,
+    &quot;audience&quot;: &quot;leadership&quot;
+  }
+}</textarea>
+          <div class="button-row">
+            <button class="js-run" data-endpoint="/score" data-input-mode="json">Simulate Route</button>
+          </div>
+          <pre class="js-output">Routing score and top signals will appear here.</pre>
+        </article>
+<article class="panel module js-module span-wide">
+          <div class="module-header">
+            <span>Workflow 02</span>
+            <h2>Operator Brief</h2>
+            <p>Generate a concise recommended action set for the current workflow state.</p>
+          </div>
+          <textarea class="js-input">{
+  &quot;prompt&quot;: &quot;Recommend the next best action for LLM Eval Command Center.&quot;,
+  &quot;features&quot;: {
+    &quot;query&quot;: &quot;Summarize the highest priority risk and recommended next step.&quot;,
+    &quot;audience&quot;: &quot;leadership&quot;
+  },
+  &quot;metrics&quot;: {
+    &quot;acquisition&quot;: 56.3,
+    &quot;activation&quot;: 51.5,
+    &quot;retention&quot;: 61.6,
+    &quot;revenue&quot;: 105.1
+  }
+}</textarea>
+          <div class="button-row">
+            <button class="js-run" data-endpoint="/recommend" data-input-mode="json">Generate Brief</button>
+          </div>
+          <pre class="js-output">Operator brief and recommended actions will appear here.</pre>
+        </article>
+<article class="panel module js-module span-normal">
+  <div class="module-header">
+    <span>Workflow 03</span>
+    <h2>Grounded Prompt</h2>
+    <p>Ask a targeted question and inspect the support context behind the answer.</p>
+  </div>
+  <textarea class="js-input module-input-text">What is the top priority recommendation for LLM Eval Command Center?</textarea>
+  <div class="button-row">
+    <button class="js-run" data-endpoint="/query" data-input-mode="text">Run Prompt</button>
+  </div>
+  <pre class="js-output">Grounded answer and context excerpts will appear here.</pre>
+</article>
+            </section>
+            <footer class="footer">
+              <span>Model Evaluation • LLM • Workflow Copilot</span>
+              <span>llm-eval-command-center</span>
+            </footer>
+          </div>
+          <script id="bootstrap-data" type="application/json">{"project": {"slug": "llm-eval-command-center", "title": "LLM Eval Command Center", "project_type": "llm", "domain": "Model Evaluation", "summary": "Ship an evaluation command center that tracks benchmark runs, regressions, and quality summaries across model candidates.", "tags": ["evaluation", "benchmarks", "llm", "quality"]}, "app_archetype": "copilot", "ui_profile": {"layout": "rail", "surface": "sand", "font_stack": "\"Space Grotesk\", \"Segoe UI\", sans-serif", "radius": 23, "shadow": 67, "eyebrow_style": "outline", "module_columns": 2, "hero_align": "split", "headline_mode": "normal"}, "app_modules": [{"label": "Workflow 01", "title": "Routing Simulator", "description": "Preview how a request gets prioritized or routed through the workflow.", "endpoint": "/score", "input_mode": "json", "cta": "Simulate Route", "prefill": "{\n  \"features\": {\n    \"query\": \"Summarize the highest priority risk and recommended next step.\",\n    \"audience\": \"leadership\"\n  }\n}", "hint": "Routing score and top signals will appear here.", "span": "normal"}, {"label": "Workflow 02", "title": "Operator Brief", "description": "Generate a concise recommended action set for the current workflow state.", "endpoint": "/recommend", "input_mode": "json", "cta": "Generate Brief", "prefill": "{\n  \"prompt\": \"Recommend the next best action for LLM Eval Command Center.\",\n  \"features\": {\n    \"query\": \"Summarize the highest priority risk and recommended next step.\",\n    \"audience\": \"leadership\"\n  },\n  \"metrics\": {\n    \"acquisition\": 56.3,\n    \"activation\": 51.5,\n    \"retention\": 61.6,\n    \"revenue\": 105.1\n  }\n}", "hint": "Operator brief and recommended actions will appear here.", "span": "wide"}, {"label": "Workflow 03", "title": "Grounded Prompt", "description": "Ask a targeted question and inspect the support context behind the answer.", "endpoint": "/query", "input_mode": "text", "cta": "Run Prompt", "prefill": "What is the top priority recommendation for LLM Eval Command Center?", "hint": "Grounded answer and context excerpts will appear here.", "span": "normal"}], "sample_features": {"query": "Summarize the highest priority risk and recommended next step.", "audience": "leadership"}, "sample_metrics": {"acquisition": 56.3, "activation": 51.5, "retention": 61.6, "revenue": 105.1}, "knowledge_base": ["LLM Eval Command Center is positioned as a Model Evaluation starter that emphasizes fast iteration, clear documentation, and production-friendly interfaces.", "The primary value proposition is: Ship an evaluation command center that tracks benchmark runs, regressions, and quality summaries across model candidates.", "Recommended operating model: ship a small API, add observability, validate outputs with stakeholder review, and monitor the top business KPI every week.", "Typical stakeholders include analytics, operations, product, and leadership teams working on evaluation, benchmarks, llm, quality.", "Source paper: Language Model Evaluation Harness", "Official repo: https://github.com/EleutherAI/lm-evaluation-harness", "Production differentiation focus: Wrap the upstream model evaluation capability in a reviewable operator workflow instead of a single demo script.; Surface latency, quality, and execution traces so the system feels deployment-ready rather than experimental.; Design a distinct UI and reporting layer that makes the project portfolio-friendly and easier to explain."], "dashboard_metrics": [{"label": "Resolution Rate", "value": "68%", "delta": "+5.8%"}, {"label": "Answer Quality", "value": "93%", "delta": "+2.2%"}, {"label": "Ops Time Saved", "value": "15h", "delta": "+3h"}]}</script>
+          <script src="./app.js"></script>
+        </body>
+        </html>
