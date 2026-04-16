@@ -1,19 +1,37 @@
-
-# LLM Eval Command Center
+# Customer Support Bot QA Gatekeeper
 
 ![Demo Screenshot](demo/screenshot.png)
 
 ## Overview
-Ship an evaluation command center that tracks benchmark runs, regressions, and quality summaries across model candidates.
 
-This project is part of a 50-project portfolio covering data science, AI, LLM, RAG, and product analytics use cases across finance, health, retail, cybersecurity, developer tools, and enterprise workflows.
+Benchmark support assistants before deployment using real ticket scenarios, escalation risk scoring, and release blocking thresholds.
 
-## Project Profile
-- Domain: Model Evaluation
+## Real-world problem
+
+- User: Support operations and QA leads
+- Problem: Support bots often ship with weak escalation handling, hallucinated policy answers, and poor resolution quality.
+- Decision improved: Decide whether a bot release is safe enough to go live for customer traffic.
+- KPI target: Reduce failed bot launches and increase first-contact resolution.
+
+## Why this matters
+
+This repo is positioned as a real product for a real team, not a framework-only demo. The goal is to show how research-backed AI, analytics, or graph systems become deployable workflows with docs, UI, screenshots, and business-facing outputs.
+
+## Project profile
+
+- Domain: Support Quality Assurance
 - Project type: `llm`
-- Tags: evaluation, benchmarks, llm, quality
+- Tags: support, evaluation, llm, qa
 
-## Quick Start
+## Workflow
+
+1. Ingest the operational context for the user and case.
+2. Score risk, quality, or opportunity using the project API.
+3. Compare current signals against a business baseline.
+4. Generate a recommendation or operator brief for the next step.
+
+## Quick start
+
 ```bash
 python -m venv .venv
 source .venv/bin/activate
@@ -24,7 +42,8 @@ uvicorn src.app.main:app --host 0.0.0.0 --port 8000 --reload
 
 Open `http://localhost:8000/` to use the interactive application.
 
-## Key Endpoints
+## Key endpoints
+
 - `GET /`
 - `GET /health`
 - `GET /bootstrap`
@@ -34,19 +53,10 @@ Open `http://localhost:8000/` to use the interactive application.
 - `POST /query`
 - `POST /recommend`
 
-## Structure
-```text
-llm-eval-command-center/
-|- configs/
-|- data/
-|- demo/
-|- docs/
-|- scripts/
-|- src/app/
-|- src/app/web/
-|- tests/
-|- .github/workflows/
-|- Dockerfile
-|- docker-compose.yml
-|- Makefile
-```
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Evaluation](docs/evaluation.md)
+- [Runbook](docs/runbook.md)
+- [Innovation memo](research/innovation_memo.md)
+- [Upstream audit](research/upstream_audit.md)

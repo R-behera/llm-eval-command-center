@@ -1,68 +1,52 @@
 {
   "slug": "llm-eval-command-center",
-  "title": "LLM Eval Command Center",
+  "title": "Customer Support Bot QA Gatekeeper",
   "project_type": "llm",
-  "domain": "Model Evaluation",
-  "summary": "Ship an evaluation command center that tracks benchmark runs, regressions, and quality summaries across model candidates.",
+  "domain": "Support Quality Assurance",
+  "summary": "Benchmark support assistants before deployment using real ticket scenarios, escalation risk scoring, and release blocking thresholds.",
   "tags": [
+    "support",
     "evaluation",
-    "benchmarks",
     "llm",
-    "quality"
+    "qa"
   ],
   "accent": "#c84e2c",
   "secondary_accent": "#a92ca3",
   "dashboard_metrics": [
     {
-      "label": "Resolution Rate",
-      "value": "68%",
-      "delta": "+5.8%"
+      "label": "QA Pass Rate",
+      "value": "83%",
+      "delta": "+7.4%"
     },
     {
-      "label": "Answer Quality",
-      "value": "93%",
-      "delta": "+2.2%"
+      "label": "Unsafe Answers",
+      "value": "4%",
+      "delta": "-1.6%"
     },
     {
-      "label": "Ops Time Saved",
-      "value": "15h",
-      "delta": "+3h"
+      "label": "Escalation Recall",
+      "value": "89%",
+      "delta": "+5.1%"
     }
   ],
   "sample_features": {
-    "query": "Summarize the highest priority risk and recommended next step.",
-    "audience": "leadership"
+    "bot_version": "2026.04.15",
+    "ticket_type": "billing_dispute",
+    "channel": "chat",
+    "priority": "high",
+    "knowledge_gap": true
   },
   "sample_metrics": {
-    "acquisition": 56.3,
-    "activation": 51.5,
-    "retention": 61.6,
-    "revenue": 105.1
+    "resolution_rate": 0.78,
+    "unsafe_answer_rate": 0.04,
+    "escalation_recall": 0.89,
+    "qa_pass_rate": 0.83
   },
   "knowledge_base": [
-    "LLM Eval Command Center is positioned as a Model Evaluation starter that emphasizes fast iteration, clear documentation, and production-friendly interfaces.",
-    "The primary value proposition is: Ship an evaluation command center that tracks benchmark runs, regressions, and quality summaries across model candidates.",
-    "Recommended operating model: ship a small API, add observability, validate outputs with stakeholder review, and monitor the top business KPI every week.",
-    "Typical stakeholders include analytics, operations, product, and leadership teams working on evaluation, benchmarks, llm, quality.",
-    "Source paper: Language Model Evaluation Harness",
-    "Official repo: https://github.com/EleutherAI/lm-evaluation-harness",
-    "Production differentiation focus: Wrap the upstream model evaluation capability in a reviewable operator workflow instead of a single demo script.; Surface latency, quality, and execution traces so the system feels deployment-ready rather than experimental.; Design a distinct UI and reporting layer that makes the project portfolio-friendly and easier to explain."
-  ],
-  "research_key": "llm-eval-command-center",
-  "research_score": 9.69,
-  "paper_title": "Language Model Evaluation Harness",
-  "paper_url": "https://github.com/EleutherAI/lm-evaluation-harness",
-  "repo_url": "https://github.com/EleutherAI/lm-evaluation-harness",
-  "repo_org": "EleutherAI",
-  "why_high_score": [
-    "Official or primary upstream repo with 12188 GitHub stars.",
-    "Active maintenance signal with recent push at 2026-04-08T20:06:45Z.",
-    "A framework for few-shot evaluation of language models."
-  ],
-  "differentiation_hooks": [
-    "Wrap the upstream model evaluation capability in a reviewable operator workflow instead of a single demo script.",
-    "Surface latency, quality, and execution traces so the system feels deployment-ready rather than experimental.",
-    "Design a distinct UI and reporting layer that makes the project portfolio-friendly and easier to explain."
+    "User: support ops leaders reviewing customer-facing bot releases.",
+    "Primary pain: model releases regress on escalation handling and policy compliance.",
+    "Decision output: block, shadow, or approve deployment with issue summaries.",
+    "Business impact: fewer failed launches and better customer resolution quality."
   ],
   "app_archetype": "copilot",
   "ui_profile": {
@@ -78,36 +62,36 @@
   },
   "app_modules": [
     {
-      "label": "Workflow 01",
-      "title": "Routing Simulator",
-      "description": "Preview how a request gets prioritized or routed through the workflow.",
+      "label": "QA 01",
+      "title": "Release Score",
+      "description": "Score a candidate bot release against real support ticket scenarios.",
       "endpoint": "/score",
       "input_mode": "json",
-      "cta": "Simulate Route",
-      "prefill": "{\n  \"features\": {\n    \"query\": \"Summarize the highest priority risk and recommended next step.\",\n    \"audience\": \"leadership\"\n  }\n}",
-      "hint": "Routing score and top signals will appear here.",
+      "cta": "Score Release",
+      "prefill": "{\n  \"features\": {\n    \"bot_version\": \"2026.04.15\",\n    \"ticket_type\": \"billing_dispute\",\n    \"priority\": \"high\",\n    \"knowledge_gap\": true\n  }\n}",
+      "hint": "Release risk score appears here.",
       "span": "normal"
     },
     {
-      "label": "Workflow 02",
-      "title": "Operator Brief",
-      "description": "Generate a concise recommended action set for the current workflow state.",
-      "endpoint": "/recommend",
+      "label": "QA 02",
+      "title": "Regression Review",
+      "description": "Compare the current model against the last approved baseline before rollout.",
+      "endpoint": "/analyze",
       "input_mode": "json",
-      "cta": "Generate Brief",
-      "prefill": "{\n  \"prompt\": \"Recommend the next best action for LLM Eval Command Center.\",\n  \"features\": {\n    \"query\": \"Summarize the highest priority risk and recommended next step.\",\n    \"audience\": \"leadership\"\n  },\n  \"metrics\": {\n    \"acquisition\": 56.3,\n    \"activation\": 51.5,\n    \"retention\": 61.6,\n    \"revenue\": 105.1\n  }\n}",
-      "hint": "Operator brief and recommended actions will appear here.",
+      "cta": "Compare Builds",
+      "prefill": "{\n  \"metrics\": {\n    \"resolution_rate\": 78.0,\n    \"unsafe_answer_rate\": 4.0,\n    \"escalation_recall\": 89.0\n  },\n  \"baseline\": {\n    \"resolution_rate\": 74.0,\n    \"unsafe_answer_rate\": 5.6,\n    \"escalation_recall\": 83.9\n  }\n}",
+      "hint": "Release delta appears here.",
       "span": "wide"
     },
     {
-      "label": "Workflow 03",
-      "title": "Grounded Prompt",
-      "description": "Ask a targeted question and inspect the support context behind the answer.",
-      "endpoint": "/query",
-      "input_mode": "text",
-      "cta": "Run Prompt",
-      "prefill": "What is the top priority recommendation for LLM Eval Command Center?",
-      "hint": "Grounded answer and context excerpts will appear here.",
+      "label": "QA 03",
+      "title": "Go-Live Memo",
+      "description": "Generate the recommendation a support leader can use in the release meeting.",
+      "endpoint": "/recommend",
+      "input_mode": "json",
+      "cta": "Draft Decision",
+      "prefill": "{\n  \"prompt\": \"Should this support bot release go live for billing disputes?\",\n  \"features\": {\n    \"bot_version\": \"2026.04.15\",\n    \"priority\": \"high\"\n  },\n  \"metrics\": {\n    \"qa_pass_rate\": 0.83,\n    \"unsafe_answer_rate\": 0.04\n  }\n}",
+      "hint": "Go-live recommendation appears here.",
       "span": "normal"
     }
   ]

@@ -1,10 +1,17 @@
+# Evaluation plan
 
-# Evaluation
+        ## Business objective
 
-This starter emphasizes clarity and handoff quality:
+        Reduce failed bot launches and increase first-contact resolution.
 
-- Confirm API availability and metadata integrity in CI.
-- Validate domain outputs with subject matter review.
-- Track one primary KPI from the application card set: Resolution Rate.
-- For RAG/LLM projects, review grounded context quality before wider rollout.
-- For ML/analytics projects, compare outputs against a business baseline before productionizing.
+        ## Primary evaluation dimensions
+
+        - QA Pass Rate: 83% (+7.4%)
+- Unsafe Answers: 4% (-1.6%)
+- Escalation Recall: 89% (+5.1%)
+
+        ## What success looks like
+
+        - The workflow produces a better operational decision than the baseline.
+        - Outputs are understandable enough for the target user to act on.
+        - The project shows a believable path from research to production use.
