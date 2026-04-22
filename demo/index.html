@@ -1,106 +1,37 @@
-
-        <!doctype html>
-        <html lang="en">
-        <head>
-          <meta charset="utf-8">
-          <meta name="viewport" content="width=device-width, initial-scale=1">
-          <title>Customer Support Bot QA Gatekeeper</title>
-          <link rel="stylesheet" href="./styles.css">
-        </head>
-        <body class="surface-sand">
-          <div class="page layout-rail eyebrow-outline headline-normal modules-2 hero-align-split">
-            <section class="hero">
-              <div class="panel hero-copy">
-                <span class="eyebrow" data-health>Workflow Copilot</span>
-                <h1 id="project-title">Customer Support Bot QA Gatekeeper</h1>
-                <p id="project-summary" class="lead">Benchmark support assistants before deployment using real ticket scenarios, escalation risk scoring, and release blocking thresholds.</p>
-                <ul id="project-tags" class="tag-list">
-                  <li>support</li><li>evaluation</li><li>llm</li><li>qa</li>
-                </ul>
-              </div>
-              <div class="panel hero-side">
-                <div class="metric-grid">
-                  <article class='card'><span>QA Pass Rate</span><strong>83%</strong><em>+7.4%</em></article>
-<article class='card'><span>Unsafe Answers</span><strong>4%</strong><em>-1.6%</em></article>
-<article class='card'><span>Escalation Recall</span><strong>89%</strong><em>+5.1%</em></article>
-                </div>
-                <div class="mini-grid">
-                  <article class='mini-card'><span>Project Type</span><strong>LLM</strong></article><article class='mini-card'><span>Domain</span><strong>Support Quality Assurance</strong></article><article class='mini-card'><span>Application</span><strong>Workflow Copilot</strong></article><article class='mini-card'><span>Deployment</span><strong>Docker + CI</strong></article>
-                </div>
-              </div>
-            </section>
-            <section class="app-grid">
-              <article class="panel module js-module span-normal">
-          <div class="module-header">
-            <span>QA 01</span>
-            <h2>Release Score</h2>
-            <p>Score a candidate bot release against real support ticket scenarios.</p>
-          </div>
-          <textarea class="js-input">{
-  &quot;features&quot;: {
-    &quot;bot_version&quot;: &quot;2026.04.15&quot;,
-    &quot;ticket_type&quot;: &quot;billing_dispute&quot;,
-    &quot;priority&quot;: &quot;high&quot;,
-    &quot;knowledge_gap&quot;: true
-  }
-}</textarea>
-          <div class="button-row">
-            <button class="js-run" data-endpoint="/score" data-input-mode="json">Score Release</button>
-          </div>
-          <pre class="js-output">Release risk score appears here.</pre>
-        </article>
-<article class="panel module js-module span-wide">
-          <div class="module-header">
-            <span>QA 02</span>
-            <h2>Regression Review</h2>
-            <p>Compare the current model against the last approved baseline before rollout.</p>
-          </div>
-          <textarea class="js-input">{
-  &quot;metrics&quot;: {
-    &quot;resolution_rate&quot;: 78.0,
-    &quot;unsafe_answer_rate&quot;: 4.0,
-    &quot;escalation_recall&quot;: 89.0
-  },
-  &quot;baseline&quot;: {
-    &quot;resolution_rate&quot;: 74.0,
-    &quot;unsafe_answer_rate&quot;: 5.6,
-    &quot;escalation_recall&quot;: 83.9
-  }
-}</textarea>
-          <div class="button-row">
-            <button class="js-run" data-endpoint="/analyze" data-input-mode="json">Compare Builds</button>
-          </div>
-          <pre class="js-output">Release delta appears here.</pre>
-        </article>
-<article class="panel module js-module span-normal">
-          <div class="module-header">
-            <span>QA 03</span>
-            <h2>Go-Live Memo</h2>
-            <p>Generate the recommendation a support leader can use in the release meeting.</p>
-          </div>
-          <textarea class="js-input">{
-  &quot;prompt&quot;: &quot;Should this support bot release go live for billing disputes?&quot;,
-  &quot;features&quot;: {
-    &quot;bot_version&quot;: &quot;2026.04.15&quot;,
-    &quot;priority&quot;: &quot;high&quot;
-  },
-  &quot;metrics&quot;: {
-    &quot;qa_pass_rate&quot;: 0.83,
-    &quot;unsafe_answer_rate&quot;: 0.04
-  }
-}</textarea>
-          <div class="button-row">
-            <button class="js-run" data-endpoint="/recommend" data-input-mode="json">Draft Decision</button>
-          </div>
-          <pre class="js-output">Go-live recommendation appears here.</pre>
-        </article>
-            </section>
-            <footer class="footer">
-              <span>Support Quality Assurance • LLM • Workflow Copilot</span>
-              <span>llm-eval-command-center</span>
-            </footer>
-          </div>
-          <script id="bootstrap-data" type="application/json">{"project": {"slug": "llm-eval-command-center", "title": "Customer Support Bot QA Gatekeeper", "project_type": "llm", "domain": "Support Quality Assurance", "summary": "Benchmark support assistants before deployment using real ticket scenarios, escalation risk scoring, and release blocking thresholds.", "tags": ["support", "evaluation", "llm", "qa"]}, "app_archetype": "copilot", "ui_profile": {"layout": "rail", "surface": "sand", "font_stack": "\"Space Grotesk\", \"Segoe UI\", sans-serif", "radius": 23, "shadow": 67, "eyebrow_style": "outline", "module_columns": 2, "hero_align": "split", "headline_mode": "normal"}, "app_modules": [{"label": "QA 01", "title": "Release Score", "description": "Score a candidate bot release against real support ticket scenarios.", "endpoint": "/score", "input_mode": "json", "cta": "Score Release", "prefill": "{\n  \"features\": {\n    \"bot_version\": \"2026.04.15\",\n    \"ticket_type\": \"billing_dispute\",\n    \"priority\": \"high\",\n    \"knowledge_gap\": true\n  }\n}", "hint": "Release risk score appears here.", "span": "normal"}, {"label": "QA 02", "title": "Regression Review", "description": "Compare the current model against the last approved baseline before rollout.", "endpoint": "/analyze", "input_mode": "json", "cta": "Compare Builds", "prefill": "{\n  \"metrics\": {\n    \"resolution_rate\": 78.0,\n    \"unsafe_answer_rate\": 4.0,\n    \"escalation_recall\": 89.0\n  },\n  \"baseline\": {\n    \"resolution_rate\": 74.0,\n    \"unsafe_answer_rate\": 5.6,\n    \"escalation_recall\": 83.9\n  }\n}", "hint": "Release delta appears here.", "span": "wide"}, {"label": "QA 03", "title": "Go-Live Memo", "description": "Generate the recommendation a support leader can use in the release meeting.", "endpoint": "/recommend", "input_mode": "json", "cta": "Draft Decision", "prefill": "{\n  \"prompt\": \"Should this support bot release go live for billing disputes?\",\n  \"features\": {\n    \"bot_version\": \"2026.04.15\",\n    \"priority\": \"high\"\n  },\n  \"metrics\": {\n    \"qa_pass_rate\": 0.83,\n    \"unsafe_answer_rate\": 0.04\n  }\n}", "hint": "Go-live recommendation appears here.", "span": "normal"}], "sample_features": {"bot_version": "2026.04.15", "ticket_type": "billing_dispute", "channel": "chat", "priority": "high", "knowledge_gap": true}, "sample_metrics": {"resolution_rate": 0.78, "unsafe_answer_rate": 0.04, "escalation_recall": 0.89, "qa_pass_rate": 0.83}, "knowledge_base": ["User: support ops leaders reviewing customer-facing bot releases.", "Primary pain: model releases regress on escalation handling and policy compliance.", "Decision output: block, shadow, or approve deployment with issue summaries.", "Business impact: fewer failed launches and better customer resolution quality."], "dashboard_metrics": [{"label": "QA Pass Rate", "value": "83%", "delta": "+7.4%"}, {"label": "Unsafe Answers", "value": "4%", "delta": "-1.6%"}, {"label": "Escalation Recall", "value": "89%", "delta": "+5.1%"}]}</script>
-          <script src="./app.js"></script>
-        </body>
-        </html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Support Bot QA Gatekeeper Landing</title>
+  <link rel="stylesheet" href="landing.css" />
+</head>
+<body>
+  <div class="scene" id="scene">
+    <div class="backdrop"></div>
+    <main class="deck">
+      <section class="hero-card glass">
+        <div>
+          <span class="eyebrow">Applied AI product systems</span>
+          <h1>Customer Support Bot QA Gatekeeper</h1>
+          <p>Turn promising technical capability into a production-shaped workflow for real teams.</p>
+        </div>
+        <nav class="cta-stack">
+          <a class="cta primary" href="https://r-behera.github.io/llm-eval-command-center/">GitHub Pages</a>
+          <a class="cta" href="https://github.com/R-behera/llm-eval-command-center">Repository</a>
+        </nav>
+      </section>
+      <section class="orbit-grid">
+        <div class="glass panel large">
+          <h2>Why it feels product-grade</h2>
+          <ul><li>Production-grade app scaffold with API, CI, tests, Docker, and GitHub Pages landing.</li><li>3D landing surface designed for GitHub Pages and recruiter-friendly storytelling.</li><li>App backend structured for local or container deployment without changing the product narrative.</li></ul>
+        </div>
+        <div id="cards" class="card-stack"></div>
+      </section>
+      <section class="metrics-row" id="metrics"></section>
+    </main>
+  </div>
+  <script>window.PROJECT_MANIFEST = {"slug": "llm-eval-command-center", "title": "Customer Support Bot QA Gatekeeper", "summary": "![Demo Screenshot](demo/screenshot.png)", "domain": "Applied AI product systems", "audience": "operations lead", "promise": "Turn promising technical capability into a production-shaped workflow for real teams.", "hero": ["Production-grade app scaffold with API, CI, tests, Docker, and GitHub Pages landing.", "3D landing surface designed for GitHub Pages and recruiter-friendly storytelling.", "App backend structured for local or container deployment without changing the product narrative."], "kpis": [{"label": "Workflow clarity", "value": "84%", "note": "Operator actions mapped to product stages"}, {"label": "Deployment posture", "value": "API + Docker", "note": "Local and containerized startup paths"}, {"label": "Presentation layer", "value": "3D Pages ready", "note": "Static GitHub landing page included"}], "stages": ["ingest", "validate", "analyze", "decide", "monitor"], "cards": [{"title": "Operator cockpit", "body": "One-screen surface for the operations lead to understand what matters first."}, {"title": "API contract", "body": "Structured endpoints for health, manifest, readiness, and showcase data."}, {"title": "Deployment path", "body": "Repository includes Docker, Compose, CI workflow, and a Pages-ready landing surface."}], "scene": "signal-wave", "theme": {"bg": "#08100e", "surface": "#101d1a", "ink": "#ebfff8", "muted": "#8eb5a6", "accent": "#4ce0b3", "accent2": "#8fb8ff"}, "pages_url": "https://r-behera.github.io/llm-eval-command-center/", "api_examples": {"health": {"status": "ok", "project": "llm-eval-command-center"}, "readiness": {"api": "ready", "landing_page": "docs/index.html", "container": "Dockerfile present"}, "signals": [{"name": "Decision coverage", "status": "strong", "detail": "App and landing narrative aligned"}, {"name": "Operator context", "status": "strong", "detail": "Primary user anchored as operations lead"}, {"name": "Delivery path", "status": "ready", "detail": "Pages + containerized app scaffold generated"}]}};</script>
+  <script src="landing.js"></script>
+</body>
+</html>

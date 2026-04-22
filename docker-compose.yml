@@ -1,9 +1,5 @@
-
 services:
-  api:
+  app:
     build: .
-    image: llm-eval-command-center:latest
     ports:
       - "8000:8000"
-    env_file:
-      - .env.example
